@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewModels="clr-namespace:StudentGradeProjectMAUI.ViewModels"
+             x:Class="StudentGradeProjectMAUI.GradesPage"
+             Title="GradesPage">
+
+    <ContentPage.BindingContext>
+        <viewModels:GradesPageViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout>
+        <StackLayout IsVisible="{Binding IsReadOnly}">
+            <Label 
+                Text="{Binding Student.Code}"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <Label 
+                Text="{Binding Student.Name}"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <Label 
+                Text="{Binding Student.Surname}"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+        </StackLayout>
+
+        <StackLayout IsVisible="{Binding IsEditEnabled}">
+            <Label 
+                Text="Code"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <StackLayout Orientation="Horizontal">
+                <Entry Text="{Binding Student.Code, Mode=TwoWay}"/>
+                <BoxView BackgroundColor="Red" WidthRequest="10" HeightRequest="10" IsVisible="{Binding IsCodeInValid}" />
+            </StackLayout>
+
+
+            <Label 
+                Text="Name"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <StackLayout Orientation="Horizontal">
+                <Entry Text="{Binding Student.Name, Mode=TwoWay}" />
+                <BoxView BackgroundColor="Red" WidthRequest="10" HeightRequest="10" IsVisible="{Binding IsNameInValid}" />
+            </StackLayout>
+
+            <Label 
+                Text="Surname"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <StackLayout Orientation="Horizontal">
+                <Entry Text="{Binding Student.Surname, Mode=TwoWay}" />
+                <BoxView BackgroundColor="Red" WidthRequest="10" HeightRequest="10" IsVisible="{Binding IsSurnameInValid}" />
+            </StackLayout>
+
+            <StackLayout Orientation="Horizontal">
+                <Button Text="Ok" Command="{Binding UpdateConfirmCommand}"></Button>
+                <Button Text="Cancel" Command="{Binding UpdateCancelCommand}"></Button>
+            </StackLayout>
+        </StackLayout>
+
+        <Button Text="Edit" Command="{Binding EditStudentCommand}" IsVisible="{Binding IsReadOnly}" Margin="5"></Button>
+
+        <StackLayout BackgroundColor="red" IsVisible="{Binding IsDeleteConfirmationVisible}">
+            <Label Text="Do you want to delete grade?" />
+            <StackLayout Orientation="Horizontal">
+                <Button Text="Ok" Command="{Binding DeleteConfirmCommand}"></Button>
+                <Button Text="Cancel" Command="{Binding DeleteCancelCommand}"></Button>
+            </StackLayout>
+        </StackLayout>
+
+        <Button x:Name="DeleteBtn"
+                Text="Delete"
+                HorizontalOptions="Fill"
+                TextColor="White"
+                Command="{Binding DeleteCommand}"
+                IsEnabled="{Binding IsDeleteEnabled}"
+                Margin="5"
+                ></Button>
+        <CollectionView ItemsSource="{Binding Grades}"
+                  SelectionMode="Single"
+                  SelectedItem="{Binding SelectedGrade, Mode=TwoWay}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Orientation="Horizontal" Spacing="10" Margin="10">
+                        <Label Text="{Binding Subject}" />
+                        <Label Text="{Binding Value}" />
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Behaviors>
+                <toolkit:EventToCommandBehavior
+                    EventName="SelectionChanged"
+                    Command="{Binding SelectGradeCommand}" />
+            </CollectionView.Behaviors>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

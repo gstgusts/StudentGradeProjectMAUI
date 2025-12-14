@@ -9,7 +9,7 @@ namespace StudentGradeProjectMAUI.Data.Services
         private readonly HttpClient _httpClient;
 
         public static string BaseAddress =
-            DeviceInfo.Platform == DevicePlatform.Android ? "http://10.0.2.2:5205" : "http://localhost:5205";
+            DeviceInfo.Platform == DevicePlatform.Android ? "http://10.0.2.2:5289" : "http://localhost:5289";
 
         public StudentApiClient()
         {

@@ -15,7 +15,7 @@ namespace StudentGradeProjectMAUI.ViewModels
             _dataRepository = dataRepository;
 
             LoadCommand = new RelayCommand(LoadData);
-            SelectStudentCommand = new RelayCommand(ShowDetails);
+            //SelectStudentCommand = new RelayCommand(ShowDetails);
 
             LoadData();
         }
@@ -76,6 +76,10 @@ namespace StudentGradeProjectMAUI.ViewModels
             {
                 _selectedStudent = value;
                 OnPropertyChanged();
+
+                if (value is null) return;
+
+                ShowDetails();
             }
         }
 
