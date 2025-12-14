@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="StudentGradeProjectMAUI.Data/StudentGradeProjectMAUI.Data.csproj" />
+  <Project Path="StudentGradeProjectMAUI/StudentGradeProjectMAUI.csproj">
+    <Deploy />
+  </Project>
+</Solution>
