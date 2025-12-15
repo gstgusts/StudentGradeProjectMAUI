@@ -18,7 +18,7 @@ namespace StudentGradeProjectMAUI.ViewModels
             _dataRepository = dataRepository;
 
             DeleteCommand = new RelayCommand(DeleteGrade);
-            SelectGradeCommand = new RelayCommand(GradeSelected);
+            //SelectGradeCommand = new RelayCommand(GradeSelected);
 
             DeleteConfirmCommand = new RelayCommand(ConfirmDeleteGrade);
             DeleteCancelCommand = new RelayCommand(CancelDeleteGrade);
@@ -116,6 +116,10 @@ namespace StudentGradeProjectMAUI.ViewModels
             {
                 _selectedGrade = value;
                 OnPropertyChanged();
+
+                if (value is null) return;
+
+                GradeSelected();
             }
         }
 

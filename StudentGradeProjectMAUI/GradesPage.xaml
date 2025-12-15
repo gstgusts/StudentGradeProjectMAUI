@@ -95,11 +95,11 @@
                     </StackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
-            <CollectionView.Behaviors>
+            <!--<CollectionView.Behaviors>
                 <toolkit:EventToCommandBehavior
                     EventName="SelectionChanged"
                     Command="{Binding SelectGradeCommand}" />
-            </CollectionView.Behaviors>
+            </CollectionView.Behaviors>-->
         </CollectionView>
     </VerticalStackLayout>
 </ContentPage>
