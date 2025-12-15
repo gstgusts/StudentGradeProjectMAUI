@@ -8,7 +8,7 @@
 
     <TabBar>
         <ShellContent
-            Title="Home"
+            Title="Students"
             ContentTemplate="{DataTemplate local:MainPage}"
             Route="MainPage" />
 
@@ -16,6 +16,6 @@
                 Title="Grades"
                 ContentTemplate="{DataTemplate local:GradesPage}"
                 Route="GradesPage" />
-     </TabBar>
+    </TabBar>
 
 </Shell>
